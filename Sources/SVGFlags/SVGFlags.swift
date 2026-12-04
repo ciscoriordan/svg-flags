@@ -9,7 +9,6 @@ import SDWebImageSVGCoder
 /// Configure once near app launch:
 /// ```swift
 /// SVGFlags.configure(
-///     cdnBase: URL(string: "https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@main/circle")!,
 ///     bundledFlagOverrides: ["mycity"],
 ///     missReporter: { miss in MyTelemetry.report(miss) }
 /// )
@@ -17,10 +16,9 @@ import SDWebImageSVGCoder
 /// SVGFlags.installBorderStripper()  // opt-in, only if your bundled flags lack the marker border
 /// ```
 public enum SVGFlags {
-    /// Default CDN base. Points to jsDelivr's mirror of the public svg-flags
-    /// repository's `circle` directory. Trailing `circle` is required; the
-    /// resolver appends `/{folder}/{name}.svg`.
-    public static let defaultCDNBase = URL(string: "https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@main/circle")!
+    /// Default CDN base for this Swift package release. Update the tag with each
+    /// release. The resolver appends `/{folder}/{name}.svg` to the `circle` path.
+    public static let defaultCDNBase = URL(string: "https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@v1.2.0/circle")!
 
     /// Current, effective configuration. Reads are safe from any thread; writes
     /// should happen from the main actor at launch.

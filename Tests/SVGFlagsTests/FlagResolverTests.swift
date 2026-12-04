@@ -105,7 +105,7 @@ final class FlagResolverTests: XCTestCase {
         }
         XCTAssertEqual(folder, "countries")
         XCTAssertEqual(name, "is")
-        XCTAssertEqual(url.absoluteString, "https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@main/circle/countries/is.svg")
+        XCTAssertEqual(url.absoluteString, "https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@v1.2.0/circle/countries/is.svg")
     }
 
     func test_stateLookup_directCode() {

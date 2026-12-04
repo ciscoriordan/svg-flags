@@ -35,6 +35,7 @@ Clean, Xcode-compatible SVG flags with official colors in multiple shapes.
   - [Configure](#configure)
   - [Use](#use)
   - [What's bundled vs. streamed](#whats-bundled-vs-streamed)
+- [Releases](#releases)
 - [License](#license)
 
 ## Why this exists
@@ -459,14 +460,17 @@ A base language flag (e.g. `en`) is a copy of its primary country flag (English 
 
 #### Locale variants
 
-| Code | Name | Circle | Square |
-|------|------|:------:|:------:|
-| `en-ca` | English (Canada) | <img src="circle/languages/en-ca.svg" width="32"> | <img src="square/languages/en-ca.svg" width="32"> |
-| `en-us` | English (US) | <img src="circle/languages/en-us.svg" width="32"> | <img src="square/languages/en-us.svg" width="32"> |
-| `es-mx` | Spanish (Mexico) | <img src="circle/languages/es-mx.svg" width="32"> | <img src="square/languages/es-mx.svg" width="32"> |
-| `es-us` | Spanish (US) | <img src="circle/languages/es-us.svg" width="32"> | <img src="square/languages/es-us.svg" width="32"> |
-| `fr-ca` | French (Canada) | <img src="circle/languages/fr-ca.svg" width="32"> | <img src="square/languages/fr-ca.svg" width="32"> |
-| `fr-ca-qc` | French (Quebec) | <img src="circle/languages/fr-ca-qc.svg" width="32"> | <img src="square/languages/fr-ca-qc.svg" width="32"> |
+| Code | Name | Circle | Square | Full-size | Simplified |
+|------|------|:------:|:------:|:---------:|:----------:|
+| `en-ca` | English (Canada) | <img src="circle/languages/en-ca.svg" width="32"> | <img src="square/languages/en-ca.svg" width="32"> | <img src="full-size/languages/en-ca.svg" width="48"> | [✓](full-size-simplified/languages/en-ca.svg) |
+| `en-us` | English (US) | <img src="circle/languages/en-us.svg" width="32"> | <img src="square/languages/en-us.svg" width="32"> | <img src="full-size/languages/en-us.svg" width="48"> | [✓](full-size-simplified/languages/en-us.svg) |
+| `es-mx` | Spanish (Mexico) | <img src="circle/languages/es-mx.svg" width="32"> | <img src="square/languages/es-mx.svg" width="32"> | <img src="full-size/languages/es-mx.svg" width="48"> | [✓](full-size-simplified/languages/es-mx.svg) |
+| `es-us` | Spanish (US) | <img src="circle/languages/es-us.svg" width="32"> | <img src="square/languages/es-us.svg" width="32"> | <img src="full-size/languages/es-us.svg" width="48"> | [✓](full-size-simplified/languages/es-us.svg) |
+| `fr-ca` | French (Canada) | <img src="circle/languages/fr-ca.svg" width="32"> | <img src="square/languages/fr-ca.svg" width="32"> | <img src="full-size/languages/fr-ca.svg" width="48"> | [✓](full-size-simplified/languages/fr-ca.svg) |
+| `fr-ca-qc` | French (Quebec) | <img src="circle/languages/fr-ca-qc.svg" width="32"> | <img src="square/languages/fr-ca-qc.svg" width="32"> | <img src="full-size/languages/fr-ca-qc.svg" width="48"> | [✓](full-size-simplified/languages/fr-ca-qc.svg) |
+| `pt-br` | Portuguese (Brazil) | <img src="circle/languages/pt-br.svg" width="32"> | <img src="square/languages/pt-br.svg" width="32"> | <img src="full-size/languages/pt-br.svg" width="48"> | [✓](full-size-simplified/languages/pt-br.svg) |
+
+Run `python3 scripts/build_regional_languages.py` to rebuild the full-size locale variants and all four `pt-br` variants from the country artwork.
 
 ### Other locales (non-UN entities)
 
@@ -924,10 +928,10 @@ Image("us") // after adding to asset catalog
 <img src="svg-flags/square/countries/us.svg" alt="United States" width="30">
 ```
 
-You can also hotlink straight off jsDelivr's mirror of this repo for any web project:
+For web projects, use a release tag in the jsDelivr URL to pin the SVG to that version.
 
 ```html
-<img src="https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@main/circle/countries/us.svg" width="48">
+<img src="https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@v1.2.0/circle/countries/us.svg" alt="United States" width="48">
 ```
 
 ## Swift Package (SVGFlags)
@@ -942,13 +946,13 @@ You can also hotlink straight off jsDelivr's mirror of this repo for any web pro
 
 Add this repo as a Swift Package Manager dependency.
 
-In Xcode: File → Add Package Dependencies → enter `https://github.com/ciscoriordan/svg-flags` → pick "Up to Next Major Version" from `1.0.0`.
+In Xcode: File → Add Package Dependencies → enter `https://github.com/ciscoriordan/svg-flags` → pick "Up to Next Major Version" from `1.2.0`.
 
 Or, in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ciscoriordan/svg-flags", from: "1.0.0")
+    .package(url: "https://github.com/ciscoriordan/svg-flags", from: "1.2.0")
 ],
 targets: [
     .target(
@@ -976,6 +980,8 @@ struct MyApp: App {
     var body: some Scene { /* ... */ }
 }
 ```
+
+The default CDN URL uses the Swift package's release tag. Override `cdnBase` to use a different version, a custom host, or `@main` to follow changes between releases.
 
 Optional configuration:
 
@@ -1032,6 +1038,12 @@ To keep app binaries small, only a curated set of flags ships inside the package
 Some of the streamed subdivision flags are not under the MIT license: the files listed in [NOTICE.md](NOTICE.md) keep the license of their Wikimedia Commons artwork. An app that shows them through `FlagView` has to credit them as NOTICE.md says (in its acknowledgments, for example), and files under CC BY-SA stay under CC BY-SA.
 
 The currently bundled set lives in `FlagResolver.bundledFlags`. You can extend it with your own imagesets by passing names through `bundledFlagOverrides`.
+
+## Releases
+
+Use one Git tag for the SVG collection and the Swift package. Bump the minor version for new flags, the patch version for corrections, and the major version for incompatible changes to asset paths or the Swift API. Keep published tags fixed.
+
+Set `SVGFlags.defaultCDNBase` to the new tag before tagging the tested commit. Verify that jsDelivr serves the tagged SVGs and publish the matching [GitHub release](https://github.com/ciscoriordan/svg-flags/releases).
 
 ## License
 

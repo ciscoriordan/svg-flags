@@ -99,7 +99,9 @@ Do not edit the generated SVGs or `sources.json` by hand; change the recipe or t
 
 ## Publishing
 
-jsDelivr caches `@main` for hours, including 404 responses for files that did not exist yet. After pushing new flags, purge each new path, for example `https://purge.jsdelivr.net/gh/ciscoriordan/svg-flags@main/circle/states/ca-on.svg`, and check that the CDN URL returns 200.
+Publish new subdivision flags under the same version tag as the Swift package. Follow the [release steps](../../README.md#releases) and check the tagged CDN URLs.
+
+jsDelivr caches `@main` for hours, including 404 responses for files that did not exist yet. If an `@main` URL still serves a cached response after a push, purge that path, for example `https://purge.jsdelivr.net/gh/ciscoriordan/svg-flags@main/circle/states/ca-on.svg`, and check that the CDN URL returns the updated SVG.
 
 ## Repairing legacy full-size flags
 

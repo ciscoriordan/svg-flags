@@ -48,7 +48,7 @@ class SVGAssetsTests(unittest.TestCase):
                 self.assertIn('L550 545.70508', triangles[1].get('d'))
 
     def test_regional_languages_have_every_variant(self):
-        for code in ('en-ca', 'en-us', 'es-mx', 'es-us', 'fr-ca', 'fr-ca-qc'):
+        for code in ('en-ca', 'en-us', 'es-mx', 'es-us', 'fr-ca', 'fr-ca-qc', 'pt-br'):
             for variant in VARIANTS:
                 path = ROOT / variant / 'languages' / f'{code}.svg'
                 self.assertTrue(path.exists(), path)

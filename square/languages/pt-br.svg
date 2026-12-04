@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><clipPath id="pt-br-half-0"><polygon points="0,0 512,0 0,512"/></clipPath><clipPath id="pt-br-half-1"><polygon points="512,0 512,512 0,512"/></clipPath></defs><g clip-path="url(#pt-br-half-0)"><rect width="512" height="512" fill="#009440"/><g transform="translate(-35.84 -35.84) scale(0.87)"><defs>
+    <clipPath id="pt-br-0-r">
+      <rect width="512" height="512"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#pt-br-0-r)">
+    <path fill="#009440" d="M512 512H0V0h512z"/>
+    <path fill="#FFCB00" d="M467.5 256 256 411.8 44.5 256 256 100.2z"/>
+    <path fill="#FFFFFF" d="M256 167a89 89 0 1 1 0 178 89 89 0 0 1 0-178"/>
+    <path fill="#302681" d="M211.5 250.4a150 150 0 0 1 117.4 56.7 89 89 0 0 1-162-50q21.2-6.6 44.6-6.7M256 167a89 89 0 0 1 87.4 106 183 183 0 0 0-169.2-52 89 89 0 0 1 81.8-54"/>
+  </g>
+</g></g><g clip-path="url(#pt-br-half-1)"><rect width="512" height="512" fill="#FF0000"/><rect width="325.12" height="512" fill="#006600"/><g transform="translate(158.12 69.12) scale(1)"><path fill="#FFFF00" d="M167 345a89 89 0 1 0 0-178 89 89 0 0 0 0 178"/><path fill="#FF0000" d="M108.5 202.6v64.9a58.4 58.4 0 1 0 116.9 0v-65z"/><path fill="#FFFFFF" d="M167 304.2a34.4 34.4 0 0 1-34.3-34.3v-45.3h68.6v45.1A34.4 34.4 0 0 1 167 304z"/><path fill="#003399" d="M173.8 286c0 3.7-3.1 6.7-6.8 6.7v.1a7 7 0 0 1-6.8-6.8v-8.9h13.6zM154 264.4c0 3.7-3 6.8-6.8 6.8s-6.7-3-6.7-6.8v-8.9H154zm19.8 0c0 3.7-3.1 6.8-6.8 6.8s-6.8-3-6.8-6.8v-8.9h13.6zm19.7 0a6.7 6.7 0 1 1-13.5 0v-8.9h13.5zm-19.7-21.6a6.8 6.8 0 0 1-13.6.1v-9h13.6z"/></g></g></svg>
