@@ -1,6 +1,7 @@
 """Regression checks for standalone assets (run with unittest discover)."""
 from pathlib import Path
 import json
+import math
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -29,6 +30,50 @@ class SVGAssetsTests(unittest.TestCase):
                 with self.subTest(path=path.relative_to(ROOT)):
                     tags = {e.tag.rsplit('}', 1)[-1] for e in ET.parse(path).iter()}
                     self.assertFalse(tags & forbidden, tags & forbidden)
+
+    def test_australian_star_positions(self):
+        # Flags Act 1953, Schedule 1, Tables A and B. The hoist is 5040 units.
+        # Map each centre to (point count, outer radius), independent of draw order.
+        expected = {
+            (2520, 3780): (7, 756),  # Commonwealth
+            (7560, 4200): (7, 360),  # Alpha
+            (6300, 2205): (7, 360),  # Beta
+            (7560, 840): (7, 360),   # Gamma
+            (8680, 1869): (7, 360),  # Delta
+            (8064, 2730): (5, 210),  # Epsilon
+        }
+        for variant in VARIANTS[2:]:
+            with self.subTest(variant=variant):
+                root = ET.parse(ROOT / variant / 'countries/au.svg').getroot()
+                self.assertEqual(root.get('viewBox'), '0 0 10080 5040')
+                stars = root.find("./{*}g[@fill='#fff']")
+                self.assertIsNotNone(stars)
+                self.assertIsNone(stars.get('transform'))
+                self.assertEqual(len(stars), len(expected))
+                remaining = expected.copy()
+                for star in stars:
+                    transform = star.get('transform')
+                    self.assertIsNotNone(transform, 'Missing star placement after expanding <use>')
+                    match = re.fullmatch(r'translate\((\d+)[, ]+(\d+)\)(?: scale\(([\d.]+)\))?', transform)
+                    self.assertIsNotNone(match, transform)
+                    x, y, scale = match.groups()
+                    scale = float(scale or 1)
+                    centre = (int(x), int(y))
+                    self.assertIn(centre, remaining)
+                    points, radius = remaining.pop(centre)
+                    self.assertEqual(len(star), 1)
+                    path = star.find('{*}path')
+                    self.assertIsNotNone(path)
+                    self.assertIsNone(path.get('transform'))
+                    # Each path starts at its top tip and alternates outer and inner vertices.
+                    vertices = path.get('d').removeprefix('M').removesuffix('z').split()
+                    self.assertEqual(len(vertices), 2 * points)
+                    for i, vertex in enumerate(vertices):
+                        dx, dy = map(float, vertex.split(','))
+                        angle = i * math.pi / points
+                        r = radius if i % 2 == 0 else radius * 4 / 9
+                        self.assertAlmostEqual(dx * scale, r * math.sin(angle), delta=1e-5, msg=centre)
+                        self.assertAlmostEqual(dy * scale, -r * math.cos(angle), delta=1e-5, msg=centre)
 
     def test_israel_has_scalable_viewbox(self):
         for variant in VARIANTS[2:]:
