@@ -931,7 +931,7 @@ Image("us") // after adding to asset catalog
 For web projects, use a release tag in the jsDelivr URL to pin the SVG to that version.
 
 ```html
-<img src="https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@v1.2.0/circle/countries/us.svg" alt="United States" width="48">
+<img src="https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@v1.2.1/circle/countries/us.svg" alt="United States" width="48">
 ```
 
 ## Swift Package (SVGFlags)
@@ -946,13 +946,13 @@ For web projects, use a release tag in the jsDelivr URL to pin the SVG to that v
 
 Add this repo as a Swift Package Manager dependency.
 
-In Xcode: File → Add Package Dependencies → enter `https://github.com/ciscoriordan/svg-flags` → pick "Up to Next Major Version" from `1.2.0`.
+In Xcode: File → Add Package Dependencies → enter `https://github.com/ciscoriordan/svg-flags` → pick "Up to Next Major Version" from `1.2.1`.
 
 Or, in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ciscoriordan/svg-flags", from: "1.2.0")
+    .package(url: "https://github.com/ciscoriordan/svg-flags", from: "1.2.1")
 ],
 targets: [
     .target(

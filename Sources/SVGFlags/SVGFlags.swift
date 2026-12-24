@@ -18,7 +18,7 @@ import SDWebImageSVGCoder
 public enum SVGFlags {
     /// Default CDN base for this Swift package release. Update the tag with each
     /// release. The resolver appends `/{folder}/{name}.svg` to the `circle` path.
-    public static let defaultCDNBase = URL(string: "https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@v1.2.0/circle")!
+    public static let defaultCDNBase = URL(string: "https://cdn.jsdelivr.net/gh/ciscoriordan/svg-flags@v1.2.1/circle")!
 
     /// Current, effective configuration. Reads are safe from any thread; writes
     /// should happen from the main actor at launch.
